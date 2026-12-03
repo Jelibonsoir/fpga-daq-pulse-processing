@@ -1,9 +1,9 @@
 module top_module (
     input clk,
     input rst,
-    input [9:0] signal,
-    input [9:0] ust_esik,
-    input [9:0] alt_esik,
+    input [9:0] signal_in,
+    input [9:0] upper_threshold,
+    input [9:0] lower_threshold,
     
     output [19:0] last_energy,
     output last_energy_valid,
@@ -21,19 +21,19 @@ module top_module (
             d1 <= 10'd0;
             d2 <= 10'd0;
         end else begin
-            d1 <= signal;
+            d1 <= signal_in;
             d2 <=d1;
         end
     end
     
     
-    histerezis u_histerezis (
+    hysterezis u_hysterezis (
         .clk(clk),
         .rst(rst),
-        .a(signal),
-        .ust_esik(ust_esik),
-        .alt_esik(alt_esik),
-        .c(connection)
+        .signal_in(signal_in),
+        .upper_threshold(upper_threshold),
+        .lower_threshold(lower_threshold),
+        .signal_out(connection)
     );
 
     edge_detector edge_det(

@@ -1,23 +1,23 @@
-module histerezis (
+module hysterezis (
     input clk,
     input rst,
-    input [9:0] a,
-    input [9:0] ust_esik,
-    input [9:0] alt_esik,
-    output reg c
+    input [9:0] signal_in,
+    input [9:0] upper_threshold,
+    input [9:0] lower_threshold,
+    output reg signal_out
 );
     always @(posedge clk) begin
         if (rst) begin
-            c <= 1'b0;
+            signal_out <= 1'b0;
         end else begin
-            if (c == 1'b0) begin
-                if (a >= ust_esik) begin 
-                    c <= 1'b1;
+            if (signal_out == 1'b0) begin
+                if (signal_in >= upper_threshold) begin 
+                    signal_out <= 1'b1;
                 end
             end
             else begin
-                if (a <= alt_esik) begin
-                    c <= 1'b0;
+                if (signal_in <= lower_threshold) begin
+                    signal_out <= 1'b0;
                 end
             end    
         end
@@ -74,29 +74,29 @@ module integrator (
 );
 
     reg [19:0] acc;
-    reg toplama_aktif;
+    reg int_act;
 
     always @(posedge clk) begin
         if (rst) begin
             acc <= 20'd0;
             energy <= 20'd0;
             energy_valid <= 1'b0;
-            toplama_aktif <= 1'b0;
+            int_act <= 1'b0;
         end else begin
             energy_valid <= 1'b0;
 
             if (start_pulse) begin
                 acc <= adc_in;
-                toplama_aktif <= 1'b1;
+                int_act <= 1'b1;
             end
 
-            else if (stop_pulse && toplama_aktif) begin
+            else if (stop_pulse && int_act) begin
                 energy <= acc;
                 energy_valid <= 1'b1;
-                toplama_aktif <= 1'b0;
+                int_act <= 1'b0;
                 acc <= 20'd0;
             end
-            else if (toplama_aktif) begin
+            else if (int_act) begin
                 acc <= acc + adc_in;
             end
         end
