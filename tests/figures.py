@@ -5,7 +5,7 @@ from test_top_modules import row_to_adc_waveform
 
 # 1. Load simulation results and raw waveform parameters
 res_df = pd.read_csv("fpga_sim_results.csv")
-raw_df = pd.read_csv("waveform_labels.csv")
+raw_df = pd.read_csv("Data/waveform_labels.csv")
 
 # Filter valid triggered events (triggered == 1)
 valid = res_df[res_df["triggered"] == 1].copy()
@@ -55,8 +55,8 @@ sample_row = raw_df[raw_df["edep_nai_keV"] == 59.5].iloc[0]
 adc_wave = row_to_adc_waveform(sample_row)
 t_ns = np.arange(len(adc_wave)) * float(sample_row["dt_ns"])
 
-high_threshold = 137
-low_threshold = 117
+high_threshold = 202
+low_threshold = 182
 
 plt.figure(figsize=(10, 4.5))
 plt.plot(

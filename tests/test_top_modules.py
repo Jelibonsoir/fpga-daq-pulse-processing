@@ -47,7 +47,7 @@ async def tick(dut, n=1):
 async def test_randomized_physics_events(dut):
   np.random.seed(42)
 
-  df = pd.read_csv("waveform_labels.csv")
+  df = pd.read_csv("Data/waveform_labels.csv")
 
   unique_df = (
       df.dropna(subset=["edep_nai_keV"])
@@ -56,10 +56,7 @@ async def test_randomized_physics_events(dut):
       .reset_index(drop=True)
   )
 
-  dut._log.info(
-      f"Toplam {len(unique_df)} benzersiz enerji olayı rastgele sırayla simüle"
-      " edilecek."
-  )
+  dut._log.info(f"Simulating {len(unique_df)} unique energy events in random order.")
 
   dt_ns = int(unique_df["dt_ns"].iloc[0])
   cocotb.start_soon(Clock(dut.clk, dt_ns, unit="ns").start())
@@ -68,8 +65,8 @@ async def test_randomized_physics_events(dut):
   baseline_adc = int(round(unique_df["baseline_fraction"].iloc[0] * 1023))
   dut.rst.value = 1
   dut.signal_in.value = baseline_adc
-  dut.upper_threshold.value = baseline_adc + 35  # 137
-  dut.lower_threshold.value = baseline_adc + 15  # 117
+  dut.upper_threshold.value = baseline_adc + 110  # 202
+  dut.lower_threshold.value = baseline_adc + 80 # 182
 
   await tick(dut, 10)
   dut.rst.value = 0
